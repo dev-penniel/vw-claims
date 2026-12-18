@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Dealership;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -33,7 +34,27 @@ class UserFactory extends Factory
             'two_factor_secret' => null,
             'two_factor_recovery_codes' => null,
             'two_factor_confirmed_at' => null,
+            'role' => 'dealership',
+            'dealership_id' => null,
+            'job_title' => 'Marketing Manager',
         ];
+    }
+
+    public function admin(): static
+    {
+        return $this->state(fn () => [
+            'role' => 'admin',
+            'dealership_id' => null,
+            'job_title' => 'Marketing Fund Administrator',
+        ]);
+    }
+
+    public function forDealership(Dealership $dealership): static
+    {
+        return $this->state(fn () => [
+            'role' => 'dealership',
+            'dealership_id' => $dealership->id,
+        ]);
     }
 
     /**
